@@ -5,330 +5,416 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de Lucro Shopee</title>
 <style>
+  :root {
+    --fundo: #f2f2f7;
+    --cartao: #ffffff;
+    --texto: #000000;
+    --secundario: #8a8a8e;
+    --linha: #d1d1d6;
+    --tint: #ee4d2d;
+    --segmento: #e3e3e8;
+    --segmento-ativo: #ffffff;
+    --switch-off: #e9e9ea;
+    --bom-fundo: #e8f8ed;
+    --bom-texto: #1e7e34;
+    --ruim-fundo: #ffe9e7;
+    --ruim-texto: #c4281c;
+    --verde: #1e9e48;
+    --vermelho: #e0352b;
+  }
+
+  body.escuro {
+    --fundo: #000000;
+    --cartao: #1c1c1e;
+    --texto: #ffffff;
+    --secundario: #8e8e93;
+    --linha: #38383a;
+    --tint: #ff6a4d;
+    --segmento: #1c1c1e;
+    --segmento-ativo: #636366;
+    --switch-off: #39393d;
+    --bom-fundo: #0f2a17;
+    --bom-texto: #30d158;
+    --ruim-fundo: #2d1210;
+    --ruim-texto: #ff453a;
+    --verde: #30d158;
+    --vermelho: #ff453a;
+    color-scheme: dark;
+  }
+
   * { box-sizing: border-box; }
 
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    background: #f5f5f5;
-    color: #222222;
-  }
-
-  header {
-    background: linear-gradient(180deg, #f53d2d, #f63);
-    color: #ffffff;
-    padding: 26px 16px 56px;
-    text-align: center;
-  }
-
-  header h1 {
-    margin: 0 0 6px;
-    font-size: 26px;
-  }
-
-  header p {
-    margin: 0;
-    font-size: 14px;
-    opacity: 0.95;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
   }
 
   main {
     max-width: 560px;
-    margin: -36px auto 30px;
-    padding: 0 14px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
   }
 
-  .card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  }
-
-  .card h2 {
-    margin: 0 0 14px;
-    font-size: 17px;
-    color: #ee4d2d;
-  }
-
-  .grade {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     gap: 12px;
   }
 
-  .campo.cheio { grid-column: 1 / -1; }
+  .titulo {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
 
-  label {
-    display: block;
-    margin-bottom: 5px;
+  .subtitulo {
+    margin: 6px 0 0;
+    font-size: 15px;
+    color: var(--secundario);
+  }
+
+  .tema {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 50%;
+    background: var(--cartao);
+    font-size: 18px;
+    cursor: pointer;
+  }
+
+  .secao {
+    margin: 26px 16px 7px;
     font-size: 13px;
-    color: #555555;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--secundario);
   }
 
-  input, select {
-    width: 100%;
-    padding: 11px;
-    border: 1px solid #d5d5d5;
-    border-radius: 8px;
-    font-size: 16px;
-    background: #ffffff;
-    color: #222222;
+  .grupo {
+    background: var(--cartao);
+    border-radius: 12px;
+    overflow: hidden;
   }
 
-  input:focus, select:focus {
-    outline: none;
-    border-color: #ee4d2d;
-  }
-
-  .dica {
-    margin: 4px 0 0;
-    font-size: 12px;
-    color: #888888;
-  }
-
-  .abas {
+  .linha {
     display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 0 16px;
+    font-size: 17px;
+    border-bottom: 0.5px solid var(--linha);
+  }
+
+  .linha:last-child { border-bottom: none; }
+
+  .linha input[type="text"], .linha select {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    text-align: right;
+    text-align-last: right;
+    font-size: 17px;
+    font-family: inherit;
+    color: var(--texto);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .linha input:focus, .linha select:focus { outline: none; color: var(--tint); }
+
+  ::placeholder { color: var(--secundario); opacity: 0.7; }
+
+  .linha small {
+    display: block;
+    font-size: 13px;
+    color: var(--secundario);
+    margin-top: 2px;
+  }
+
+  .linha .texto { padding: 8px 0; }
+
+  .switch {
+    flex-shrink: 0;
+    position: relative;
+    width: 51px;
+    height: 31px;
+    border-radius: 31px;
+    background: var(--switch-off);
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+  }
+
+  .switch:checked { background: #34c759; }
+  .switch:checked::after { transform: translateX(20px); }
+
+  .rodape {
+    margin: 8px 16px 0;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--secundario);
+  }
+
+  .segmentos {
+    display: flex;
+    margin: 28px 0 14px;
+    padding: 2px;
+    border-radius: 9px;
+    background: var(--segmento);
   }
 
   .aba {
     flex: 1;
-    padding: 11px 6px;
-    border: 1px solid #ee4d2d;
-    border-radius: 8px;
-    background: #ffffff;
-    color: #ee4d2d;
+    padding: 8px 4px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--texto);
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 500;
+    font-family: inherit;
     cursor: pointer;
   }
 
   .aba.ativa {
-    background: #ee4d2d;
-    color: #ffffff;
+    background: var(--segmento-ativo);
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
   }
-
-  .marcar {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 0;
-    font-size: 14px;
-    color: #222222;
-    cursor: pointer;
-  }
-
-  .marcar input {
-    width: 20px;
-    height: 20px;
-    accent-color: #ee4d2d;
-  }
-
-  .botao {
-    width: 100%;
-    margin-top: 16px;
-    padding: 14px;
-    border: none;
-    border-radius: 8px;
-    background: #ee4d2d;
-    color: #ffffff;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-
-  .botao:hover { background: #d73f20; }
 
   #modoB { display: none; }
 
-  #resultado { display: none; }
+  .botao {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    background: var(--tint);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .botao:active { opacity: 0.7; }
+
+  #resultado {
+    display: none;
+    margin-top: 24px;
+    padding: 16px;
+    background: var(--cartao);
+    border-radius: 12px;
+  }
 
   .topo {
     text-align: center;
     padding: 16px;
-    border-radius: 10px;
-    margin-bottom: 14px;
+    border-radius: 12px;
+    margin-bottom: 12px;
   }
 
-  .topo.bom { background: #e6f6f3; color: #11705f; }
-  .topo.ruim { background: #fde8ea; color: #b0111f; }
+  .topo.bom { background: var(--bom-fundo); color: var(--bom-texto); }
+  .topo.ruim { background: var(--ruim-fundo); color: var(--ruim-texto); }
 
   .topo .rotulo { display: block; font-size: 13px; }
-  .topo .valor { display: block; font-size: 34px; font-weight: bold; margin: 4px 0; }
+  .topo .valor { display: block; font-size: 38px; font-weight: 700; margin: 4px 0; letter-spacing: -0.5px; }
   .topo .sub { display: block; font-size: 13px; }
 
   .erro {
     padding: 14px;
-    border-radius: 10px;
-    background: #fde8ea;
-    color: #b0111f;
+    border-radius: 12px;
+    background: var(--ruim-fundo);
+    color: var(--ruim-texto);
     text-align: center;
   }
 
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14px;
+    font-size: 15px;
   }
 
   td {
-    padding: 9px 4px;
-    border-bottom: 1px solid #eeeeee;
+    padding: 10px 2px;
+    border-bottom: 0.5px solid var(--linha);
   }
 
-  td:last-child { text-align: right; white-space: nowrap; }
+  #resultado td:last-child { text-align: right; white-space: nowrap; }
 
   tr.total td {
     border-bottom: none;
-    font-weight: bold;
-    font-size: 15px;
-    padding-top: 12px;
+    font-weight: 600;
+    font-size: 17px;
+    padding-top: 14px;
   }
 
-  .neg { color: #b0111f; }
-  .pos { color: #11705f; }
-
-  details summary {
-    cursor: pointer;
-    font-weight: bold;
-    color: #ee4d2d;
-    font-size: 15px;
-  }
-
-  details table { margin-top: 12px; }
-  details th { text-align: left; padding: 6px 4px; font-size: 13px; color: #555555; border-bottom: 2px solid #eeeeee; }
-  details td:last-child { text-align: left; }
+  .neg { color: var(--vermelho); }
+  .pos { color: var(--verde); }
 
   .nota {
     margin: 12px 0 0;
-    font-size: 12px;
-    color: #777777;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--secundario);
+  }
+
+  details summary {
+    padding: 14px 16px;
+    font-size: 17px;
+    cursor: pointer;
+  }
+
+  details .conteudo { padding: 0 16px 16px; }
+
+  details th {
+    text-align: left;
+    padding: 6px 2px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--secundario);
+    border-bottom: 0.5px solid var(--linha);
   }
 
   footer {
+    margin-top: 26px;
     text-align: center;
-    font-size: 12px;
-    color: #888888;
-    padding: 0 16px 28px;
+    font-size: 13px;
+    color: var(--secundario);
   }
 </style>
 </head>
 <body>
-  <header>
-    <h1>🧮 Calculadora de Lucro Shopee</h1>
-    <p>Taxas para vendedor CNPJ · dezembro de 2026</p>
-  </header>
-
   <main>
-    <div class="card">
-      <h2>1. Seus custos (por unidade)</h2>
-      <div class="grade">
-        <div class="campo">
-          <label for="produto">Custo do produto (R$)</label>
-          <input type="text" id="produto" inputmode="decimal" placeholder="0,00">
-        </div>
-        <div class="campo">
-          <label for="fita">Fita adesiva (R$)</label>
-          <input type="text" id="fita" inputmode="decimal" placeholder="0,00">
-        </div>
-        <div class="campo">
-          <label for="embalagem">Embalagem (R$)</label>
-          <input type="text" id="embalagem" inputmode="decimal" placeholder="0,00">
-        </div>
-        <div class="campo">
-          <label for="outros">Outros custos (R$)</label>
-          <input type="text" id="outros" inputmode="decimal" placeholder="0,00">
-        </div>
-        <div class="campo cheio">
-          <label for="frete">Frete pago por você (R$)</label>
-          <input type="text" id="frete" inputmode="decimal" placeholder="0,00">
-          <p class="dica">Deixe em branco se o frete é pago pelo comprador.</p>
-        </div>
+    <div class="cabecalho">
+      <div>
+        <h1 class="titulo">Calculadora de Lucro</h1>
+        <p class="subtitulo">Shopee · vendedor CNPJ · dezembro de 2026</p>
       </div>
+      <button class="tema" id="botaoTema" onclick="trocarTema()" aria-label="Trocar entre modo claro e escuro">🌙</button>
     </div>
 
-    <div class="card">
-      <h2>2. Outros descontos (%)</h2>
-      <div class="grade">
-        <div class="campo">
-          <label for="imposto">Imposto sobre a venda (%)</label>
-          <input type="text" id="imposto" inputmode="decimal" placeholder="0">
-        </div>
-        <div class="campo">
-          <label for="ads">Ads / campanhas (%)</label>
-          <input type="text" id="ads" inputmode="decimal" placeholder="0">
-        </div>
-        <div class="campo cheio">
-          <label class="marcar"><input type="checkbox" id="devolucao" checked> Minha loja participa do Devolução Fácil (R$ 0,49 por pedido)</label>
-          <p class="dica">Programa opcional da Shopee. Se sua loja não participa, desmarque.</p>
-        </div>
-      </div>
+    <h2 class="secao">Seus custos (R$ por unidade)</h2>
+    <div class="grupo">
+      <label class="linha"><span>Produto</span><input type="text" id="produto" inputmode="decimal" placeholder="0,00"></label>
+      <label class="linha"><span>Fita adesiva</span><input type="text" id="fita" inputmode="decimal" placeholder="0,00"></label>
+      <label class="linha"><span>Embalagem</span><input type="text" id="embalagem" inputmode="decimal" placeholder="0,00"></label>
+      <label class="linha"><span>Outros custos</span><input type="text" id="outros" inputmode="decimal" placeholder="0,00"></label>
     </div>
 
-    <div class="card">
-      <h2>3. O que você quer saber?</h2>
-      <div class="abas">
-        <button class="aba ativa" id="abaA" onclick="trocar('A')">Calcular lucro</button>
-        <button class="aba" id="abaB" onclick="trocar('B')">Calcular preço</button>
-      </div>
+    <h2 class="secao">Outros descontos</h2>
+    <div class="grupo">
+      <label class="linha"><span>Imposto (%)</span><input type="text" id="imposto" inputmode="decimal" placeholder="0"></label>
+      <label class="linha"><span>Ads / campanhas (%)</span><input type="text" id="ads" inputmode="decimal" placeholder="0"></label>
+      <label class="linha">
+        <span class="texto">Devolução Fácil<small>R$ 0,49 por pedido</small></span>
+        <input type="checkbox" class="switch" id="devolucao" checked>
+      </label>
+    </div>
+    <p class="rodape">Programa opcional da Shopee. Desligue se sua loja não participa.</p>
 
-      <div id="modoA">
-        <div class="grade">
-          <div class="campo">
-            <label for="preco">Preço de venda (R$)</label>
-            <input type="text" id="preco" inputmode="decimal" placeholder="0,00">
-          </div>
-          <div class="campo">
-            <label for="qtd">Quantidade vendida</label>
-            <input type="text" id="qtd" inputmode="numeric" placeholder="1">
-          </div>
-        </div>
-        <button class="botao" onclick="calcularLucro()">Calcular lucro</button>
-      </div>
-
-      <div id="modoB">
-        <div class="grade">
-          <div class="campo">
-            <label for="desejado">Lucro que você quer</label>
-            <input type="text" id="desejado" inputmode="decimal" placeholder="0,00">
-          </div>
-          <div class="campo">
-            <label for="tipo">Em</label>
-            <select id="tipo">
-              <option value="reais">R$ por venda</option>
-              <option value="percentual">% do preço</option>
-            </select>
-          </div>
-        </div>
-        <button class="botao" onclick="calcularPreco()">Calcular preço de venda</button>
-      </div>
+    <div class="segmentos">
+      <button class="aba ativa" id="abaA" onclick="trocar('A')">Calcular lucro</button>
+      <button class="aba" id="abaB" onclick="trocar('B')">Calcular preço</button>
     </div>
 
-    <div class="card" id="resultado"></div>
+    <div id="modoA">
+      <div class="grupo">
+        <label class="linha"><span>Preço de venda (R$)</span><input type="text" id="preco" inputmode="decimal" placeholder="0,00"></label>
+        <label class="linha"><span>Quantidade vendida</span><input type="text" id="qtd" inputmode="numeric" placeholder="1"></label>
+      </div>
+      <button class="botao" onclick="calcularLucro()">Calcular lucro</button>
+    </div>
 
-    <div class="card">
+    <div id="modoB">
+      <div class="grupo">
+        <label class="linha"><span>Lucro que você quer</span><input type="text" id="desejado" inputmode="decimal" placeholder="0,00"></label>
+        <label class="linha">
+          <span>Em</span>
+          <select id="tipo">
+            <option value="reais">R$ por venda</option>
+            <option value="percentual">% do preço</option>
+          </select>
+        </label>
+      </div>
+      <button class="botao" onclick="calcularPreco()">Calcular preço de venda</button>
+    </div>
+
+    <div id="resultado"></div>
+
+    <h2 class="secao">Informações</h2>
+    <div class="grupo">
       <details>
         <summary>Taxas da Shopee usadas na conta</summary>
-        <table>
-          <tr><th>Preço do item</th><th>Comissão</th><th>Taxa fixa</th></tr>
-          <tr><td>Abaixo de R$ 9,00</td><td>20%</td><td>Metade do preço</td></tr>
-          <tr><td>R$ 9,00 a R$ 79,99</td><td>20%</td><td>R$ 4,50</td></tr>
-          <tr><td>R$ 80,00 a R$ 99,99</td><td>14%</td><td>R$ 16,00</td></tr>
-          <tr><td>R$ 100,00 a R$ 199,99</td><td>14%</td><td>R$ 20,00</td></tr>
-          <tr><td>R$ 200,00 ou mais</td><td>14%</td><td>R$ 26,00</td></tr>
-        </table>
-        <p class="nota">Valores para conta CNPJ, em vigor desde 01/10/2026. A comissão já inclui a taxa de transação (no app a Shopee mostra separado). Devolução Fácil (opcional): R$ 0,49 fixo por pedido. O subsídio Pix é pago pela Shopee e não entra na conta. Taxas podem mudar: confira sempre na Central do Vendedor da Shopee.</p>
+        <div class="conteudo">
+          <table>
+            <tr><th>Preço do item</th><th>Comissão</th><th>Taxa fixa</th></tr>
+            <tr><td>Abaixo de R$ 9,00</td><td>20%</td><td>Metade do preço</td></tr>
+            <tr><td>R$ 9,00 a R$ 79,99</td><td>20%</td><td>R$ 4,50</td></tr>
+            <tr><td>R$ 80,00 a R$ 99,99</td><td>14%</td><td>R$ 16,00</td></tr>
+            <tr><td>R$ 100,00 a R$ 199,99</td><td>14%</td><td>R$ 20,00</td></tr>
+            <tr><td>R$ 200,00 ou mais</td><td>14%</td><td>R$ 26,00</td></tr>
+          </table>
+          <p class="nota">Valores para conta CNPJ, em vigor desde 01/10/2026. A comissão já inclui a taxa de transação (no app a Shopee mostra separado). Devolução Fácil (opcional): R$ 0,49 fixo por pedido. O subsídio Pix é pago pela Shopee e não entra na conta. Taxas podem mudar: confira sempre na Central do Vendedor da Shopee.</p>
+        </div>
       </details>
     </div>
+
+    <footer>Valores estimados. Não inclui devoluções, cancelamentos nem custos que não foram informados.<br><br>Feito por @luanpablok<br>Criado com Claude Sonnet 5.5</footer>
   </main>
 
-  <footer>Valores estimados. Não inclui devoluções, cancelamentos nem custos que não foram informados.</footer>
-
   <script>
+    function aplicarTema(escuro) {
+      document.body.classList.toggle("escuro", escuro);
+      document.getElementById("botaoTema").innerText = escuro ? "☀️" : "🌙";
+    }
+
+    function trocarTema() {
+      var escuro = !document.body.classList.contains("escuro");
+      aplicarTema(escuro);
+      try { localStorage.setItem("tema", escuro ? "escuro" : "claro"); } catch (e) {}
+    }
+
+    function iniciarTema() {
+      var salvo = null;
+      try { salvo = localStorage.getItem("tema"); } catch (e) {}
+      if (salvo === null) {
+        aplicarTema(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      } else {
+        aplicarTema(salvo === "escuro");
+      }
+    }
+
+    iniciarTema();
+
     var faixas = [
       { min: 0.01, max: 8.99, pct: 20, fixo: null },
       { min: 9, max: 79.99, pct: 20, fixo: 4.5 },
@@ -372,12 +458,11 @@
         fita: num("fita"),
         embalagem: num("embalagem"),
         outros: num("outros"),
-        frete: num("frete"),
         imposto: num("imposto"),
         ads: num("ads"),
         devolucao: document.getElementById("devolucao").checked ? 0.49 : 0
       };
-      c.total = c.produto + c.fita + c.embalagem + c.outros + c.frete;
+      c.total = c.produto + c.fita + c.embalagem + c.outros;
       return c;
     }
 
@@ -420,7 +505,6 @@
       if (c.fita > 0) { h += linha("Fita adesiva", c.fita, true); }
       if (c.embalagem > 0) { h += linha("Embalagem", c.embalagem, true); }
       if (c.outros > 0) { h += linha("Outros custos", c.outros, true); }
-      if (c.frete > 0) { h += linha("Frete pago por você", c.frete, true); }
       var classe = d.lucro >= 0 ? "pos" : "neg";
       h += "<tr class='total'><td>Lucro líquido</td><td class='" + classe + "'>" + dinheiro(d.lucro) + "</td></tr>";
       h += "</table>";
