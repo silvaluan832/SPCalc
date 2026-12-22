@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de Lucro Shopee</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222222;
+  }
+
+  header {
+    background: linear-gradient(180deg, #f53d2d, #f63);
+    color: #ffffff;
+    padding: 26px 16px 56px;
+    text-align: center;
+  }
+
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+  }
+
+  header p {
+    margin: 0;
+    font-size: 14px;
+    opacity: 0.95;
+  }
+
+  main {
+    max-width: 560px;
+    margin: -36px auto 30px;
+    padding: 0 14px;
+  }
+
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: #ee4d2d;
+  }
+
+  .grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .campo.cheio { grid-column: 1 / -1; }
+
+  label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    color: #555555;
+  }
+
+  input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d5d5d5;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #ffffff;
+    color: #222222;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: #ee4d2d;
+  }
+
+  .dica {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: #888888;
+  }
+
+  .abas {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .aba {
+    flex: 1;
+    padding: 11px 6px;
+    border: 1px solid #ee4d2d;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #ee4d2d;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .aba.ativa {
+    background: #ee4d2d;
+    color: #ffffff;
+  }
+
+  .marcar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 14px;
+    color: #222222;
+    cursor: pointer;
+  }
+
+  .marcar input {
+    width: 20px;
+    height: 20px;
+    accent-color: #ee4d2d;
+  }
+
+  .botao {
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #ee4d2d;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .botao:hover { background: #d73f20; }
+
+  #modoB { display: none; }
+
+  #resultado { display: none; }
+
+  .topo {
+    text-align: center;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  .topo.bom { background: #e6f6f3; color: #11705f; }
+  .topo.ruim { background: #fde8ea; color: #b0111f; }
+
+  .topo .rotulo { display: block; font-size: 13px; }
+  .topo .valor { display: block; font-size: 34px; font-weight: bold; margin: 4px 0; }
+  .topo .sub { display: block; font-size: 13px; }
+
+  .erro {
+    padding: 14px;
+    border-radius: 10px;
+    background: #fde8ea;
+    color: #b0111f;
+    text-align: center;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  td {
+    padding: 9px 4px;
+    border-bottom: 1px solid #eeeeee;
+  }
+
+  td:last-child { text-align: right; white-space: nowrap; }
+
+  tr.total td {
+    border-bottom: none;
+    font-weight: bold;
+    font-size: 15px;
+    padding-top: 12px;
+  }
+
+  .neg { color: #b0111f; }
+  .pos { color: #11705f; }
+
+  details summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #ee4d2d;
+    font-size: 15px;
+  }
+
+  details table { margin-top: 12px; }
+  details th { text-align: left; padding: 6px 4px; font-size: 13px; color: #555555; border-bottom: 2px solid #eeeeee; }
+  details td:last-child { text-align: left; }
+
+  .nota {
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: #777777;
+    line-height: 1.5;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: #888888;
+    padding: 0 16px 28px;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🧮 Calculadora de Lucro Shopee</h1>
+    <p>Taxas para vendedor CNPJ · dezembro de 2026</p>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>1. Seus custos (por unidade)</h2>
+      <div class="grade">
+        <div class="campo">
+          <label for="produto">Custo do produto (R$)</label>
+          <input type="text" id="produto" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label for="fita">Fita adesiva (R$)</label>
+          <input type="text" id="fita" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label for="embalagem">Embalagem (R$)</label>
+          <input type="text" id="embalagem" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="campo">
+          <label for="outros">Outros custos (R$)</label>
+          <input type="text" id="outros" inputmode="decimal" placeholder="0,00">
+        </div>
+        <div class="campo cheio">
+          <label for="frete">Frete pago por você (R$)</label>
+          <input type="text" id="frete" inputmode="decimal" placeholder="0,00">
+          <p class="dica">Deixe em branco se o frete é pago pelo comprador.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Outros descontos (%)</h2>
+      <div class="grade">
+        <div class="campo">
+          <label for="imposto">Imposto sobre a venda (%)</label>
+          <input type="text" id="imposto" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="campo">
+          <label for="ads">Ads / campanhas (%)</label>
+          <input type="text" id="ads" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="campo cheio">
+          <label class="marcar"><input type="checkbox" id="devolucao" checked> Minha loja participa do Devolução Fácil (R$ 0,49 por pedido)</label>
+          <p class="dica">Programa opcional da Shopee. Se sua loja não participa, desmarque.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. O que você quer saber?</h2>
+      <div class="abas">
+        <button class="aba ativa" id="abaA" onclick="trocar('A')">Calcular lucro</button>
+        <button class="aba" id="abaB" onclick="trocar('B')">Calcular preço</button>
+      </div>
+
+      <div id="modoA">
+        <div class="grade">
+          <div class="campo">
+            <label for="preco">Preço de venda (R$)</label>
+            <input type="text" id="preco" inputmode="decimal" placeholder="0,00">
+          </div>
+          <div class="campo">
+            <label for="qtd">Quantidade vendida</label>
+            <input type="text" id="qtd" inputmode="numeric" placeholder="1">
+          </div>
+        </div>
+        <button class="botao" onclick="calcularLucro()">Calcular lucro</button>
+      </div>
+
+      <div id="modoB">
+        <div class="grade">
+          <div class="campo">
+            <label for="desejado">Lucro que você quer</label>
+            <input type="text" id="desejado" inputmode="decimal" placeholder="0,00">
+          </div>
+          <div class="campo">
+            <label for="tipo">Em</label>
+            <select id="tipo">
+              <option value="reais">R$ por venda</option>
+              <option value="percentual">% do preço</option>
+            </select>
+          </div>
+        </div>
+        <button class="botao" onclick="calcularPreco()">Calcular preço de venda</button>
+      </div>
+    </div>
+
+    <div class="card" id="resultado"></div>
+
+    <div class="card">
+      <details>
+        <summary>Taxas da Shopee usadas na conta</summary>
+        <table>
+          <tr><th>Preço do item</th><th>Comissão</th><th>Taxa fixa</th></tr>
+          <tr><td>Abaixo de R$ 9,00</td><td>20%</td><td>Metade do preço</td></tr>
+          <tr><td>R$ 9,00 a R$ 79,99</td><td>20%</td><td>R$ 4,50</td></tr>
+          <tr><td>R$ 80,00 a R$ 99,99</td><td>14%</td><td>R$ 16,00</td></tr>
+          <tr><td>R$ 100,00 a R$ 199,99</td><td>14%</td><td>R$ 20,00</td></tr>
+          <tr><td>R$ 200,00 ou mais</td><td>14%</td><td>R$ 26,00</td></tr>
+        </table>
+        <p class="nota">Valores para conta CNPJ, em vigor desde 01/10/2026. A comissão já inclui a taxa de transação (no app a Shopee mostra separado). Devolução Fácil (opcional): R$ 0,49 fixo por pedido. O subsídio Pix é pago pela Shopee e não entra na conta. Taxas podem mudar: confira sempre na Central do Vendedor da Shopee.</p>
+      </details>
+    </div>
+  </main>
+
+  <footer>Valores estimados. Não inclui devoluções, cancelamentos nem custos que não foram informados.</footer>
+
+  <script>
+    var faixas = [
+      { min: 0.01, max: 8.99, pct: 20, fixo: null },
+      { min: 9, max: 79.99, pct: 20, fixo: 4.5 },
+      { min: 80, max: 99.99, pct: 14, fixo: 16 },
+      { min: 100, max: 199.99, pct: 14, fixo: 20 },
+      { min: 200, max: Infinity, pct: 14, fixo: 26 }
+    ];
+
+    function num(id) {
+      var texto = document.getElementById(id).value.replace(",", ".");
+      var n = parseFloat(texto);
+      if (isNaN(n) || n < 0) {
+        return 0;
+      }
+      return n;
+    }
+
+    function dinheiro(n) {
+      return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function pct2(n) {
+      return String(Math.round(n * 100) / 100).replace(".", ",") + "%";
+    }
+
+    function percentual(n) {
+      return n.toFixed(1).replace(".", ",") + "%";
+    }
+
+    function trocar(modo) {
+      document.getElementById("modoA").style.display = modo === "A" ? "block" : "none";
+      document.getElementById("modoB").style.display = modo === "B" ? "block" : "none";
+      document.getElementById("abaA").className = modo === "A" ? "aba ativa" : "aba";
+      document.getElementById("abaB").className = modo === "B" ? "aba ativa" : "aba";
+      document.getElementById("resultado").style.display = "none";
+    }
+
+    function pegarCustos() {
+      var c = {
+        produto: num("produto"),
+        fita: num("fita"),
+        embalagem: num("embalagem"),
+        outros: num("outros"),
+        frete: num("frete"),
+        imposto: num("imposto"),
+        ads: num("ads"),
+        devolucao: document.getElementById("devolucao").checked ? 0.49 : 0
+      };
+      c.total = c.produto + c.fita + c.embalagem + c.outros + c.frete;
+      return c;
+    }
+
+    function acharFaixa(preco) {
+      for (var i = 0; i < faixas.length; i++) {
+        if (preco >= faixas[i].min && preco <= faixas[i].max) {
+          return faixas[i];
+        }
+      }
+      return faixas[faixas.length - 1];
+    }
+
+    function detalhar(preco, c) {
+      var f = acharFaixa(preco);
+      var d = { preco: preco, faixa: f };
+      d.comissao = preco * f.pct / 100;
+      d.fixo = f.fixo === null ? preco / 2 : f.fixo;
+      d.imposto = preco * c.imposto / 100;
+      d.ads = preco * c.ads / 100;
+      d.devolucao = c.devolucao;
+      d.lucro = preco - d.comissao - d.fixo - d.imposto - d.ads - d.devolucao - c.total;
+      return d;
+    }
+
+    function linha(nome, valor, negativo) {
+      var sinal = negativo ? "− " : "";
+      var classe = negativo ? " class='neg'" : "";
+      return "<tr><td>" + nome + "</td><td" + classe + ">" + sinal + dinheiro(valor) + "</td></tr>";
+    }
+
+    function tabela(d, c) {
+      var h = "<table>";
+      h += "<tr><td>Preço de venda</td><td class='pos'>" + dinheiro(d.preco) + "</td></tr>";
+      h += linha("Comissão Shopee (" + d.faixa.pct + "%)", d.comissao, true);
+      h += linha("Taxa fixa por item", d.fixo, true);
+      if (c.imposto > 0) { h += linha("Imposto (" + pct2(c.imposto) + ")", d.imposto, true); }
+      if (c.ads > 0) { h += linha("Ads / campanhas (" + pct2(c.ads) + ")", d.ads, true); }
+      if (c.devolucao > 0) { h += linha("Devolução Fácil (por pedido)", d.devolucao, true); }
+      h += linha("Custo do produto", c.produto, true);
+      if (c.fita > 0) { h += linha("Fita adesiva", c.fita, true); }
+      if (c.embalagem > 0) { h += linha("Embalagem", c.embalagem, true); }
+      if (c.outros > 0) { h += linha("Outros custos", c.outros, true); }
+      if (c.frete > 0) { h += linha("Frete pago por você", c.frete, true); }
+      var classe = d.lucro >= 0 ? "pos" : "neg";
+      h += "<tr class='total'><td>Lucro líquido</td><td class='" + classe + "'>" + dinheiro(d.lucro) + "</td></tr>";
+      h += "</table>";
+      return h;
+    }
+
+    function resumoMargem(d, c) {
+      var texto = "Margem: " + percentual(d.lucro / d.preco * 100) + " do preço";
+      if (c.total > 0) {
+        texto += " · " + percentual(d.lucro / c.total * 100) + " sobre o custo";
+      }
+      return texto;
+    }
+
+    function mostrar(html) {
+      var r = document.getElementById("resultado");
+      r.innerHTML = html;
+      r.style.display = "block";
+      r.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function mostrarErro(mensagem) {
+      mostrar("<div class='erro'>" + mensagem + "</div>");
+    }
+
+    function calcularLucro() {
+      var preco = Math.round(num("preco") * 100) / 100;
+      var qtd = Math.floor(num("qtd"));
+      if (qtd < 1) { qtd = 1; }
+
+      if (preco <= 0) {
+        mostrarErro("Digite o preço de venda.");
+        return;
+      }
+
+      var c = pegarCustos();
+      var d = detalhar(preco, c);
+      var classe = d.lucro >= 0 ? "bom" : "ruim";
+
+      var html = "<div class='topo " + classe + "'>";
+      html += "<span class='rotulo'>Lucro líquido por venda</span>";
+      html += "<span class='valor'>" + dinheiro(d.lucro) + "</span>";
+      html += "<span class='sub'>" + resumoMargem(d, c) + "</span>";
+      if (qtd > 1) {
+        html += "<span class='sub'>Em " + qtd + " vendas: " + dinheiro(d.lucro * qtd) + "</span>";
+      }
+      html += "</div>";
+      html += tabela(d, c);
+
+      if (d.lucro < 0) {
+        html += "<p class='nota'>Atenção: nesse preço você tem prejuízo. Aumente o preço ou reduza os custos.</p>";
+      }
+      mostrar(html);
+    }
+
+    function calcularPreco() {
+      var c = pegarCustos();
+      var desejado = num("desejado");
+      var porcentagem = document.getElementById("tipo").value === "percentual";
+
+      if (desejado <= 0) {
+        mostrarErro("Digite o lucro que você quer ganhar.");
+        return;
+      }
+      if (porcentagem && desejado >= 100) {
+        mostrarErro("A margem precisa ser menor que 100%.");
+        return;
+      }
+
+      var precoFinal = 0;
+
+      for (var i = 0; i < faixas.length; i++) {
+        var f = faixas[i];
+        var parteMeta = porcentagem ? desejado / 100 : 0;
+        var lucroFixo = porcentagem ? 0 : desejado;
+        var fracaoFixo = f.fixo === null ? 0.5 : 0;
+        var valorFixo = f.fixo === null ? 0 : f.fixo;
+        var divisor = 1 - (f.pct + c.imposto + c.ads) / 100 - fracaoFixo - parteMeta;
+
+        if (divisor <= 0) { continue; }
+
+        var p = (c.total + valorFixo + c.devolucao + lucroFixo) / divisor;
+        p = Math.ceil(p * 100 - 0.000001) / 100;
+        if (p < f.min) { p = f.min; }
+
+        if (p <= f.max) {
+          precoFinal = p;
+          break;
+        }
+      }
+
+      if (precoFinal <= 0) {
+        mostrarErro("Não foi possível chegar nesse lucro. Tente um lucro menor ou reduza os descontos.");
+        return;
+      }
+
+      var d = detalhar(precoFinal, c);
+      var classe = d.lucro >= 0 ? "bom" : "ruim";
+
+      var html = "<div class='topo " + classe + "'>";
+      html += "<span class='rotulo'>Preço de venda mínimo</span>";
+      html += "<span class='valor'>" + dinheiro(precoFinal) + "</span>";
+      html += "<span class='sub'>Lucro de " + dinheiro(d.lucro) + " por venda</span>";
+      html += "<span class='sub'>" + resumoMargem(d, c) + "</span>";
+      html += "</div>";
+      html += tabela(d, c);
+      html += "<p class='nota'>Esse é o menor preço que dá o lucro desejado. Se quiser, arredonde para cima (ex: terminar em ,90).</p>";
+      mostrar(html);
+    }
+  </script>
+</body>
+</html>
